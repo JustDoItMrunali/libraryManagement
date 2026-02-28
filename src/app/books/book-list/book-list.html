@@ -1,0 +1,55 @@
+<div class="container">
+    <h2 class="library-title">Librarian Collection</h2>
+
+    <div class="filter-container">
+        <div class="search-bar">
+            <input #searchInput type="text" placeholder="Search by title, author, or ISBN...">
+        </div>
+
+        <div class="category-filter">
+            <select (change)="onFilterChange($event)">
+                <option value="all">All Categories</option>
+                @for(cat of categories; track cat) {
+                <option [value]="cat">{{ cat | titlecase }}</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    @if (book$ | async; as books) {
+    <div class="card-grid">
+        @for (book of books; track book.id) {
+        <div class="book-card">
+            <div class="card-inner">
+                <span class="stock-badge" [class.out]="book.availableCopies === 0">
+                    {{ book.availableCopies > 0 ? book.availableCopies + ' available' : 'Reserved' }}
+                </span>
+
+                <h3 class="book-title">{{ book.title }}</h3>
+
+                <p class="body-text">
+                    {{ book.body }}
+                </p>
+
+                <div class="button-group">
+                    <button class="issue-btn" [disabled]="book.availableCopies === 0"
+                        (click)="onIssueBook($event, book)">
+                        {{ book.availableCopies > 0 ? 'Issue Book' : 'Out of Stock' }}
+                    </button>
+
+                    <button class="detail-btn" [routerLink]="['/books', book.id]">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p>No books found matching your current search.</p>
+        </div>
+        }
+    </div>
+    } @else {
+    <app-loading-spinner></app-loading-spinner>
+    }
+</div>

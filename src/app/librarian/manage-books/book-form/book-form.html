@@ -1,0 +1,85 @@
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+<div class="addBook-wrapper">
+    <div class="addBook-card">
+        <div class="form-header">
+            <h2>Librarian Portal</h2>
+            <p>Add New Book</p>
+        </div>
+
+        <form class="compact-form">
+            <div class="row">
+                <div class="field">
+                    <label>Title</label>
+                    <input type="text" [(ngModel)]="bookObj.title" name="title" placeholder="eg. The Great Gatsby">
+                </div>
+                <div class="field">
+                    <label>Author</label>
+                    <input type="text" [(ngModel)]="bookObj.author" name="author"
+                        placeholder="e.g. F. Scott Fitzgerald">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Description (Body)</label>
+                    <input type="text" [(ngModel)]="bookObj.body" name="body" placeholder="Brief summary...">
+                </div>
+                <div class="field">
+                    <label>Category</label>
+                    <input type="text" [(ngModel)]="bookObj.category" name="category" placeholder="eg. Fiction">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Publisher</label>
+                    <input type="text" [(ngModel)]="bookObj.publisher" name="publisher" placeholder="Publisher Name">
+                </div>
+                <div class="field">
+                    <label>Published Date</label>
+                    <input type="date" [(ngModel)]="bookObj.publishedDate" name="publishedDate">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Total Copies</label>
+                    <input type="number" [(ngModel)]="bookObj.totalCopies" name="totalCopies">
+                </div>
+                <div class="field">
+                    <label>Available Copies</label>
+                    <input type="number" [(ngModel)]="bookObj.availableCopies" name="availableCopies">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Issued Copies</label>
+                    <input type="number" [(ngModel)]="bookObj.issuedCopies" name="issuedCopies">
+                </div>
+                <div class="field">
+                    <label>Added Date</label>
+                    <input type="date" [(ngModel)]="bookObj.addedDate" name="addedDate">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Position</label>
+                    <input type="text" [(ngModel)]="bookObj.position" name="position" placeholder="eg. Shelf A1">
+                </div>
+                <div class="field">
+                    <label>Added By</label>
+                    <input type="text" [(ngModel)]="bookObj.addedBy" name="addedBy" readonly>
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" (click)="onAddBooks()">
+                Add Book to Library
+            </button>
+        </form>
+    </div>
+</div>

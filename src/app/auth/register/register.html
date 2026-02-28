@@ -1,0 +1,52 @@
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+<div class="register-wrapper">
+    <div class="register-card">
+        <div class="form-header">
+            <h2>Librarian Portal</h2>
+            <p>Member Registration</p>
+        </div>
+
+        <form class="compact-form">
+            <div class="row">
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="e.g. John Doe" name="fullName" [(ngModel)]="userObj.fullName">
+                </div>
+                <div class="field">
+                    <label>Username</label>
+                    <input type="text" placeholder="jdoe_99" name="username" [(ngModel)]="userObj.username">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="email@library.com" name="email" [(ngModel)]="userObj.email">
+                </div>
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="+1 234 567 890" name="phone" [(ngModel)]="userObj.phone">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" name="password" [(ngModel)]="userObj.password">
+                </div>
+                <div class="field">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="••••••••" name="confirmPassword"
+                        [(ngModel)]="userObj.confirmPassword">
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" (click)="register()">
+                Complete Registration
+            </button>
+        </form>
+    </div>
+</div>

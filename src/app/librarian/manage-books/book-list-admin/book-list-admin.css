@@ -1,0 +1,46 @@
+.admin-container {
+    padding: 20px;
+    background-color: #fdfaf5;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table th {
+    background-color: #5d4037;
+    color: white;
+    text-align: left;
+    padding: 15px;
+    font-family: 'Playfair Display', serif;
+}
+
+.admin-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #efebe9;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+}
+
+.overdue {
+    color: #c62828;
+    font-weight: bold;
+}
+
+.fine-amount {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+/* Badge styles from previous files */
+.badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}

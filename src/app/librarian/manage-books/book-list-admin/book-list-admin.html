@@ -1,0 +1,32 @@
+<pre>{{ (book$ | async) | json }}</pre>
+
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Book Title</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Fine</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (issue of (book$ | async); track issue.id) {
+        <tr>
+            <td>{{ issue.user?.username }}</td>
+
+            <td>{{ issue.bookId }}</td>
+
+            <td>{{ issue.issueDate | date:'shortDate' }}</td>
+            <td>{{ issue.dueDate | date:'shortDate' }}</td>
+            <td>{{ (issue.fineAmount || 0) | currency }}</td>
+            <td>
+                <span [class]="'badge ' + getStatus(issue)">
+                    {{ issue.status }}
+                </span>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

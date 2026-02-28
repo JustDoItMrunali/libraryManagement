@@ -1,0 +1,32 @@
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+<div class="register-wrapper">
+    <div class="register-card login-card">
+        <div class="form-header">
+            <h2>Librarian Portal</h2>
+            <p>Authorized Access Only</p>
+        </div>
+
+        <form class="compact-form">
+            <div class="field">
+                <label>Username</label>
+                <input type="text" placeholder="Enter username" name="username" [(ngModel)]="loginObj.username">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" name="password" [(ngModel)]="loginObj.password">
+            </div>
+
+            <button type="button" class="submit-btn" (click)="onLogin()">
+                Login
+            </button>
+
+            <div class="form-links">
+                <a routerLink="/register">Request Librarian Account</a>
+            </div>
+        </form>
+    </div>
+</div>

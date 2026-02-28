@@ -1,0 +1,68 @@
+<!-- <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="nav-left">
+            <a routerLink="/books" class="brand">Librarian Portal</a>
+        </div>
+
+        <div class="nav-center">
+            <a routerLink="/books" routerLinkActive="active">View Books</a>
+
+            @if (currentUser$ | async; as user) {
+            @if (user.role === 'librarian') {
+            <a routerLink="/librarian/add-book" routerLinkActive="active">Add Books</a>
+            <a routerLink="/librarian/view-issued" routerLinkActive="active">View Issued</a>
+            }} @else {
+            <a routerLink="/view-issued">View my issued book</a>
+            }
+
+        </div>
+
+        <div class="nav-right">
+            @if (currentUser$ | async; as user) {
+            <div class="user-info">
+                <span>Welcome, <strong>{{ user.username || user.username }}</strong></span>
+            </div>
+            <button class="login-btn" (click)="onLogout()">Logout</button>
+            } @else {
+            <button class="login-btn" routerLink="/auth/login">Login</button>
+            }
+        </div>
+    </div>
+</nav> -->
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a routerLink="/books" class="brand">Librarian Portal</a>
+        </div>
+
+        <div class="nav-center">
+            <a routerLink="/books" routerLinkActive="active">View Books</a>
+
+            @if (currentUser$ | async; as user) {
+            @if (user.role === 'librarian') {
+            <a routerLink="/librarian/add-book">Add Books</a>
+            <a routerLink="/librarian/view-issued">View Issued</a>
+            } @else {
+            <a routerLink="/view-issued">My Issued Books</a>
+            }
+            }
+        </div>
+
+        <div class="nav-right">
+            @if (currentUser$ | async; as user) {
+            <div class="user-info">
+                <span>Welcome, <strong>{{ user.username }}</strong></span>
+            </div>
+            <button class="login-btn" (click)="onLogout()">Logout</button>
+            } @else {
+            <button class="login-btn" routerLink="/auth/login">Login</button>
+            }
+        </div>
+    </div>
+</nav>

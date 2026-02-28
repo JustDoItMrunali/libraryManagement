@@ -1,0 +1,27 @@
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+<div class="card-grid">
+    @for(book of book$ | async; track $index){
+    <div class="book-card">
+        <div class="card-inner">
+            <p class="category-badge">CATEGORY: <strong>{{book.category}}</strong></p>
+            <h3 class="book-title">TITLE: {{ book.title }}</h3>
+            <p class="body-text"><strong>Body: </strong> {{ book.body }}</p>
+
+            <div class="book-details-grid">
+                <p><strong>Added By:</strong> {{book.addedBy}}</p>
+                <p><strong>Date:</strong> {{book.addedDate | date:'shortDate'}}</p>
+                <p><strong>Available:</strong> {{book.availableCopies}}</p>
+                <p><strong>Issued:</strong> {{book.issuedCopies}}</p>
+                <p><strong>Published Year:</strong> {{book.publishedYear}}</p>
+            </div>
+
+            <img src="{{book.coverImage}}" alt="">
+
+            <button class="detail-btn" [routerLink]="['/book-list']">Back to List</button>
+        </div>
+    </div>
+    }
+</div>

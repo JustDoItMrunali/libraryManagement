@@ -1,0 +1,108 @@
+<!-- 
+
+<div class="container">
+    <h2 class="library-title">My Issued Books</h2>
+
+    <div class="card-grid">
+        @for (item of issuedBooks$ | async; track item.id) {
+        <div class="book-card">
+            <div class="card-inner">
+                <span [class]="'badge ' + getStatus(item)">{{ item.status }}</span>
+
+                <h3 class="book-title">{{ item.book?.title }}</h3>
+
+                <div class="info-group">
+                    <p class="body-text"><strong>Borrowed:</strong> {{ item.issueDate | date:'mediumDate' }}</p>
+                    <p class="body-text" [class.due-date]="getStatus(item) === 'error-badge'">
+                        <strong>Due:</strong> {{ item.dueDate | date:'mediumDate' }}
+                    </p>
+
+                    @if (getFineForIssue(item.id) > 0) {
+                    <div class="fine-display">
+                        <p class="body-text fine-text">
+                            <strong>Fine:</strong> ${{ getFineForIssue(item.id) }}
+                        </p>
+                        <span class="status-text">{{ isFinePaid(item.id) ? '(Paid)' : '(Unpaid)' }}</span>
+                    </div>
+                    }
+                </div>
+
+                <div class="button-container">
+                    @if (getFineForIssue(item.id) > 0 && !isFinePaid(item.id)) {
+                    <button class="pay-btn" (click)="onPayFine(item.id)">Pay Fine</button>
+                    }
+
+                    <button class="renew-btn" [disabled]="getStatus(item) === 'error-badge'" (click)="onRenew(item.id)">
+                        Renew Book
+                    </button>
+
+                    <button class="detail-btn green" (click)="onReturn(item.id)">
+                        Return Book
+                    </button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p class="body-text">You haven't issued any books yet.</p>
+        </div>
+        }
+    </div>
+</div> -->
+<div class="container">
+    <h2 class="library-title">My Records</h2>
+
+    <div *appRole="'librarian'" class="admin-actions">
+        <button class="detail-btn">Download All Fine Reports</button>
+    </div>
+
+    <div class="card-grid">
+        @for (item of (issuedBooks$ | async); track item.id) {
+
+        <div class="book-card" [appHighlight]="'rgba(93, 64, 55, 0.15)'">
+            <div class="card-inner">
+
+                <span class="badge" [ngClass]="{
+            'success-badge': getStatus(item) === 'success-badge',
+            'error-badge': getStatus(item) === 'error-badge',
+            'warning-badge': getStatus(item) === 'warning-badge'
+          }">{{ item.status }}</span>
+
+                <h3 class="book-title">{{ item.book?.title }}</h3>
+
+                <div class="info-group">
+                    <p class="body-text"><strong>Borrowed:</strong> {{ item.issueDate | date:'mediumDate' }}</p>
+                    <p class="body-text" [class.due-date]="getStatus(item) === 'error-badge'">
+                        <strong>Due:</strong> {{ item.dueDate | date:'mediumDate' }}
+                    </p>
+
+                    @if (getFineForIssue(item.id) > 0) {
+                    <div class="fine-display">
+                        <p class="body-text fine-text"><strong>Fine:</strong> ${{ getFineForIssue(item.id) }}</p>
+                        <span class="status-text">{{ isFinePaid(item.id) ? '(Paid)' : '(Unpaid)' }}</span>
+                    </div>
+                    }
+                </div>
+
+                <div class="button-container">
+                    @if (getFineForIssue(item.id) > 0 && !isFinePaid(item.id)) {
+                    <button class="pay-btn" (click)="onPayFine(item.id)">Pay Fine</button>
+                    }
+
+                    @if (item.status !== 'returned') {
+                    <button class="renew-btn" [disabled]="getStatus(item) === 'error-badge'" (click)="onRenew(item.id)">
+                        Renew Book
+                    </button>
+                    }
+
+                    <button class="detail-btn green" (click)="onReturn(item.id)">Return Book</button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p class="body-text">No active records found.</p>
+        </div>
+        }
+    </div>
+</div>

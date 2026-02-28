@@ -1,0 +1,131 @@
+/* --- Variables & Base Setup --- */
+:host {
+    --primary-brown: #5d4037;
+    /* Deep Espresso */
+    --accent-brown: #8d6e63;
+    --bg-beige: #fdfaf5;
+    --white: #ffffff;
+    --border-light: #e0e0e0;
+}
+
+/* --- Wrapper & Alignment --- */
+.register-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-beige);
+    margin: 0;
+}
+
+/* --- Card Design --- */
+.login-card {
+    background: var(--white);
+    padding: 50px 40px;
+    /* Specific login padding */
+    border-radius: 4px;
+    /* Professional square-ish edges */
+    box-shadow: 0 10px 30px rgba(93, 64, 55, 0.08);
+    width: 100%;
+    max-width: 420px;
+    /* Narrower than register for better focus */
+    border-top: 5px solid var(--primary-brown);
+}
+
+/* --- Typography --- */
+.form-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-brown);
+    text-align: center;
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: 24px;
+}
+
+.form-header p {
+    font-family: 'Poppins', sans-serif;
+    color: var(--accent-brown);
+    text-align: center;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* --- Form Fields --- */
+.compact-form {
+    font-family: 'Poppins', sans-serif;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    /* Specific login spacing */
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-brown);
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 10px 15px;
+    border: 1px solid var(--border-light);
+    background: var(--white);
+    color: var(--primary-brown);
+    border-radius: 3px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* --- Focus Animation --- */
+input:focus {
+    outline: none;
+    border-color: var(--primary-brown);
+    box-shadow: 0 0 0 3px rgba(93, 64, 55, 0.1), 0 4px 10px rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+}
+
+/* --- Submit Button --- */
+.submit-btn {
+    width: 100%;
+    background: var(--primary-brown);
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: var(--accent-brown);
+    box-shadow: 0 5px 15px rgba(93, 64, 55, 0.3);
+}
+
+/* --- Footer Links --- */
+.form-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-links a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    color: var(--accent-brown);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.form-links a:hover {
+    color: var(--primary-brown);
+    text-decoration: underline;
+}

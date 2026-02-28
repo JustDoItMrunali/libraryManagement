@@ -1,0 +1,222 @@
+:host {
+    --primary-brown: #5d4037;
+    --accent-brown: #8d6e63;
+    --bg-beige: #fdfaf5;
+    --white: #ffffff;
+    --success-green: #2e7d32;
+    --error-red: #c62828;
+}
+
+.container {
+    padding: 50px 20px;
+    background-color: var(--bg-beige);
+    min-height: 100vh;
+}
+
+.library-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-brown);
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- The Moving Border Container --- */
+.book-card {
+    position: relative;
+    background: #e0d7d5;
+    /* Fallback border color */
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 3px;
+    /* This is the thickness of your moving line */
+    transition: transform 0.3s ease;
+    display: flex;
+}
+
+.book-card::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: conic-gradient(from 0deg,
+            transparent 0%,
+            transparent 70%,
+            var(--primary-brown) 100%);
+    top: -25%;
+    left: -25%;
+    animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+}
+
+/* --- Content Area --- */
+.card-inner {
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+    width: 100%;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.book-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-brown);
+    margin: 15px 0;
+    font-size: 1.4rem;
+}
+
+.info-group {
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+.body-text {
+    font-family: 'Poppins', sans-serif;
+    color: var(--accent-brown);
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.due-date {
+    color: var(--error-red) !important;
+    font-weight: 700;
+}
+
+/* --- Badges --- */
+.badge {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.success-badge {
+    background: #e8f5e9;
+    color: var(--success-green);
+    border: 1px solid var(--success-green);
+}
+
+.error-badge {
+    background: #ffebee;
+    color: var(--error-red);
+    border: 1px solid var(--error-red);
+}
+
+.warning-badge {
+    background: #fff3e0;
+    color: #ef6c00;
+    border: 1px solid #ef6c00;
+}
+
+/* --- Buttons --- */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.renew-btn {
+    background: var(--success-green);
+    color: white;
+    border: none;
+}
+
+.renew-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.detail-btn.green {
+    background: var(--white);
+    color: var(--primary-brown);
+    border: 2px solid var(--primary-brown);
+}
+
+.detail-btn.green:hover {
+    background: var(--primary-brown);
+    color: white;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+}
+
+/* Existing styles... (keep your card and borderRotate styles) */
+
+.fine-display {
+    margin-top: 10px;
+    padding: 8px;
+    background-color: #fff8f8;
+    border-radius: 6px;
+    border: 1px solid #ffcdd2;
+}
+
+.fine-text {
+    color: var(--error-red) !important;
+    font-weight: 700;
+    margin: 0 !important;
+}
+
+.status-text {
+    font-size: 0.7rem;
+    color: var(--accent-brown);
+    text-transform: uppercase;
+}
+
+.pay-btn {
+    background-color: var(--primary-brown);
+    color: white;
+    border: none;
+    margin-bottom: 5px;
+}
+
+.pay-btn:hover {
+    background-color: #3e2723;
+}
+
+.due-date {
+    color: var(--error-red) !important;
+    font-weight: 700;
+}

@@ -1,0 +1,77 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(93, 64, 55, 0.4);
+    /* Primary brown with transparency */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: #fdfaf5;
+    /* bg-beige */
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 1px solid #8d6e63;
+}
+
+.modal-title {
+    font-family: 'Playfair Display', serif;
+    color: #5d4037;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.modal-message {
+    font-family: 'Poppins', sans-serif;
+    color: #8d6e63;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.cancel-btn {
+    background: transparent;
+    border: 2px solid #8d6e63;
+    color: #8d6e63;
+}
+
+.cancel-btn:hover {
+    background: #efebe9;
+}
+
+.confirm-btn {
+    background: #5d4037;
+    border: 2px solid #5d4037;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background: #3e2723;
+}
